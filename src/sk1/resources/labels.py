@@ -53,6 +53,7 @@ LABELS = {
     pdids.ID_SAVE_SEL: (
         _('Save Selected Only...'), _('Save selected objects only...')),
     pdids.ID_SAVEALL: (_('Save All'), _('Save all documents')),
+    pdids.ID_GENERATE_IMAGE: (_('Generate image...'), _('Import a generated image')),
     pdids.ID_IMPORT: (_('&Import...'), _('Import graphics...')),
     pdids.ID_EXPORT: (_('E&xport As...'), _('Export graphics as...')),
     wal.ID_CLOSE: (_('&Close'), _('Close document')),

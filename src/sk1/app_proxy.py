@@ -17,6 +17,9 @@
 
 import logging
 import math
+import os
+import subprocess
+import threading
 from copy import deepcopy
 
 import wal
@@ -232,6 +235,52 @@ class AppProxy:
 
     def import_file(self):
         self.app.import_file()
+
+    def generate_image(self):
+        import wx
+
+        if getattr(self, '_generating', False) or not self.app.current_doc:
+            return
+        doc = self.app.current_doc
+        script = os.environ.get('SK1_IMAGE_GENERATOR', '')
+
+        def finish(path):
+            self._generating = False
+            if not self.app.mw or path == '':
+                return
+            if path is None:
+                msg = _('Could not generate an image.')
+            elif self.app.current_doc is not doc:
+                msg = _('Document changed. Open the saved image manually.')
+            else:
+                self.app.import_file(path)
+                return
+            error_dialog(self.app.mw, self.app.appdata.app_name, msg)
+
+        def run():
+            path = None
+            try:
+                if not os.path.isabs(script) or not os.path.isfile(script):
+                    raise ValueError()
+                folder = os.path.dirname(os.path.realpath(script))
+                python = 'python' if os.name == 'nt' else 'python3'
+                data = subprocess.check_output(
+                    [python, '-I', '-X', 'utf8', script], cwd=folder)
+                result = data.decode('utf-8').strip()
+                if not result:
+                    path = ''
+                elif (os.path.isabs(result) and os.path.isfile(result)
+                      and os.path.dirname(os.path.realpath(result)) == folder
+                      and result.lower().endswith(('.png', '.jpeg', '.jpg'))):
+                    path = result
+            except (OSError, ValueError, subprocess.CalledProcessError):
+                pass
+            wx.CallAfter(finish, path)
+
+        self._generating = True
+        worker = threading.Thread(target=run)
+        worker.daemon = True
+        worker.start()
 
     def export_as(self):
         self.app.export_as()

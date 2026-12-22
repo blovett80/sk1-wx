@@ -87,6 +87,7 @@ def create_actions(app):
         (pdids.ID_CLOSE_OTHERS, proxy.close_others, doc_chnls, insp.is_others),
         (wal.ID_CLOSE_ALL, proxy.close_all, doc_chnls, insp.is_doc),
         (pdids.ID_IMPORT, proxy.import_file, doc_chnls, insp.is_doc),
+        (pdids.ID_GENERATE_IMAGE, proxy.generate_image, doc_chnls, insp.is_doc),
         (pdids.ID_EXPORT, proxy.export_as, doc_chnls, insp.is_doc),
         (pdids.ID_VIEW_LOG, proxy.view_log, [HISTORY_CHANGED, ] + doc_chnls,
          insp.is_file_history),

@@ -16,6 +16,7 @@
 #  along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 import logging
+import os
 
 import wal
 from sk1 import _, config, events
@@ -33,12 +34,15 @@ class AppMenuBar(wal.MenuBar):
         self.entries = []
 
         # ---File menu
+        image_tools = (pdids.ID_IMPORT,)
+        if os.environ.get('SK1_IMAGE_GENERATOR'):
+            image_tools += (pdids.ID_GENERATE_IMAGE,)
         sub = (wal.ID_NEW, pdids.ID_NEW_FROM_TEMPLATE, None, wal.ID_OPEN,
                (_("Open &Recent"), (HistoryMenu(self.app, self.mw),)),
                pdids.ID_VIEW_LOG, None,
                wal.ID_SAVE, wal.ID_SAVEAS, pdids.ID_SAVE_SEL, pdids.ID_SAVEALL,
                None, wal.ID_CLOSE, pdids.ID_CLOSE_OTHERS, wal.ID_CLOSE_ALL,
-               None, pdids.ID_IMPORT, pdids.ID_EXPORT, None, wal.ID_PRINT,
+               None) + image_tools + (pdids.ID_EXPORT, None, wal.ID_PRINT,
                None, wal.ID_EXIT,)
         entry = (_("&File"), sub)
         self.entries.append(entry)

@@ -87,3 +87,13 @@ python-cups
 
 Also the project depends on several subprojects: `uniconvertor`, `wal`, `build-utils`. You don't need to clone these sources manualy because `setup.py` does it for you automatically.
 
+## Optional image generator
+
+Set `SK1_IMAGE_GENERATOR` to the absolute path of a trusted Python 3 script before starting sK1. The command is hidden by default. Open a document and choose **File → Generate image**. The image goes to the current document through Import. Switching documents while the generator runs leaves the image on disk.
+
+The script runs with your permissions in isolated mode. It receives no artwork or credentials from the editor. It should print the absolute path of one PNG or JPEG stored alongside the script, print nothing on cancellation, and exit with a nonzero status on failure. Any prompt, authentication or charge confirmation belongs in the generator. To test locally, put a sample.png next to this script.
+
+```python
+from pathlib import Path
+print(Path(__file__).resolve().with_name("sample.png"))
+```

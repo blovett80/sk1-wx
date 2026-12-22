@@ -52,6 +52,7 @@ ID_SAVEALL = new_id()
 ID_CLOSE_OTHERS = new_id()
 ID_IMPORT = new_id()
 ID_EXPORT = new_id()
+ID_GENERATE_IMAGE = new_id()
 ID_CLEAR_LOG = new_id()
 ID_VIEW_LOG = new_id()
 # ----- Edit menu
